@@ -1,5 +1,15 @@
 <?php
-$judul = "Daftar Gaji Karyawan";
+require "Karyawan.php";
+
+$daftarKaryawan = [
+    new Karyawan("001", "Andi", "A"),
+    new Karyawan("002", "Sari", "B"),
+];
+
+function rupiah($angka)
+{
+    return "Rp " . number_format($angka, 0, ",", ".");
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -14,10 +24,18 @@ $judul = "Daftar Gaji Karyawan";
     <div class="container"><span class="navbar-brand">Sistem Penggajian Karyawan</span></div>
 </nav>
 <main class="container my-4">
-    <h2 class="h5"><?= $judul ?></h2>
+    <h2 class="h5">Daftar Gaji Karyawan</h2>
     <table class="table table-bordered bg-white">
         <tr><th>NIK</th><th>Nama</th><th>Golongan</th><th>Gaji Pokok</th></tr>
-        <tr><td colspan="4" class="text-center">Belum ada karyawan.</td></tr>
+        <?php foreach ($daftarKaryawan as $k): ?>
+            <tr>
+                <td><?= $k->getNik() ?></td>
+                <td><?= $k->getNama() ?></td>
+                <td><?= $k->getGolongan() ?></td>
+                <td><?= rupiah($k->getGajiPokok()) ?></td>
+            </tr>
+        <?php endforeach; ?>
     </table>
 </main>
 </body>
+</html>
