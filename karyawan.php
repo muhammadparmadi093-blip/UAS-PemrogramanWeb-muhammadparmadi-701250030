@@ -5,19 +5,22 @@ class Karyawan
     private $nik;
     private $nama;
     private $golongan;
+    private $lembur = 0;
 
     // Dijalankan otomatis saat object dibuat
-    public function __construct($nik, $nama, $golongan)
+    public function __construct($nik, $nama, $golongan, $lembur)
     {
         $this->nik      = $nik;
         $this->nama     = $nama;
         $this->golongan = $golongan;
+        $this->lembur   = $lembur;
     }
 
     // Method untuk membaca property
     public function getNik()      { return $this->nik; }
     public function getNama()     { return $this->nama; }
     public function getGolongan() { return $this->golongan; }
+    public function getLembur()   { return $this->lembur; }
 
     // switch-case: gaji pokok sesuai golongan
     public function getGajiPokok()
@@ -27,5 +30,12 @@ class Karyawan
             case "B": return 4000000;
             default:  return 3000000;
         }
+    }
+
+    public function getUangLembur() { return $this->lembur * 25000; }
+
+    public function getTotalGaji()
+    {
+        return $this->getGajiPokok() + $this->getUangLembur();
     }
 }
