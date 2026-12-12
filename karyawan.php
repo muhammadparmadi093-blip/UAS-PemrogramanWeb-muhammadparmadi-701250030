@@ -6,6 +6,7 @@ class Karyawan
     private $nama;
     private $golongan;
     private $lembur = 0;
+    private $status = "Belum Dibayar";
 
     // Dijalankan otomatis saat object dibuat
     public function __construct($nik, $nama, $golongan, $lembur)
@@ -21,6 +22,7 @@ class Karyawan
     public function getNama()     { return $this->nama; }
     public function getGolongan() { return $this->golongan; }
     public function getLembur()   { return $this->lembur; }
+    public function getStatus()   { return $this->status; }
 
     // switch-case: gaji pokok sesuai golongan
     public function getGajiPokok()
@@ -37,5 +39,14 @@ class Karyawan
     public function getTotalGaji()
     {
         return $this->getGajiPokok() + $this->getUangLembur();
+    }
+
+    public function ubahStatus()
+    {
+        if ($this->status == "Belum Dibayar") {
+            $this->status = "Sudah Dibayar";
+        } else {
+            $this->status = "Belum Dibayar";
+        }
     }
 }
