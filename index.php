@@ -11,7 +11,14 @@ if (!isset($_SESSION["karyawan"])) {
 
 $pesan = "";
 
-if (isset($_POST["nik"])) {
+if (isset($_POST["ubah"])) {
+    foreach ($_SESSION["karyawan"] as $k) {
+        if ($k->getNik() === $_POST["ubah"]) {
+            $k->ubahStatus();
+            $pesan = "Status gaji diperbarui.";
+        }
+    }
+} elseif (isset($_POST["nik"])) {
     $nik      = trim($_POST["nik"]);
     $nama     = trim($_POST["nama"]);
     $golongan = $_POST["golongan"];
@@ -77,7 +84,7 @@ function rupiah($angka)
     <table class="table table-bordered bg-white">
         <tr>
             <th>NIK</th><th>Nama</th><th>Golongan</th><th>Gaji Pokok</th>
-            <th>Lembur</th><th>Total Gaji</th>
+            <th>Lembur</th><th>Total Gaji</th><th>Status</th><th>Aksi</th>
         </tr>
         <?php foreach ($_SESSION["karyawan"] as $k): ?>
             <tr>
@@ -87,6 +94,14 @@ function rupiah($angka)
                 <td><?= rupiah($k->getGajiPokok()) ?></td>
                 <td><?= rupiah($k->getUangLembur()) ?></td>
                 <td><?= rupiah($k->getTotalGaji()) ?></td>
+                <td><?= $k->getStatus() ?></td>
+                <td>
+                    <form method="post">
+                        <button name="ubah" value="<?= htmlspecialchars($k->getNik()) ?>" class="btn btn-sm btn-warning">
+                            <?= $k->getStatus() == "Belum Dibayar" ? "Bayar" : "Batalkan" ?>
+                        </button>
+                    </form>
+                </td>
             </tr>
         <?php endforeach; ?>
     </table>
